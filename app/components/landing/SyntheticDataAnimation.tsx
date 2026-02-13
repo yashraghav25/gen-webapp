@@ -1,11 +1,6 @@
-// ... (Types and Icons remain the same, assume they are preserved or I will re-emit them if needed. 
-// actually, replace_file_content replaces the whole range, so I need to be careful.
-// The user asked to "implement", so I will rewrite the component logic to support the transition.)
-
-import { useState, useEffect, useRef } from 'react';
+"use client"
+import { useState, useEffect } from 'react';
 import './SyntheticDataAnimation.css';
-
-// --- Types ---
 
 interface RowData {
   [key: string]: string;
@@ -62,8 +57,9 @@ interface PromptData {
   visualTouch: string;
 }
 
-// --- Icons (SVGs) ---
+import Image from 'next/image';
 
+// --- Icons (SVGs) ---
 const Icons = {
   Lightning: () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-[#5372FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -83,25 +79,26 @@ const Icons = {
   Pin: () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-[#5372FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
   ),
+  Search: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  ),
   CheckCircle: () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
   ),
   XCircle: () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
   ),
-  Cpu: () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-[#5372FF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-  ),
-  Search: () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-  ),
   ArrowUp: () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-  )
+  ),
+  TrendingUp: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+  ),
+  TrendingDown: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+  ),
 };
 
-// --- Data ---
-// (Keeping prompts data same as before to save space in prompt, but in real file it would be included)
 const prompts: PromptData[] = [
   {
     id: 1,
@@ -147,12 +144,6 @@ const prompts: PromptData[] = [
       rows: [
         { customer_id: "SYN-00001", age: "29", income: "$48,000", region: "India-North", purchase_freq: "12" },
         { customer_id: "SYN-00002", age: "42", income: "$91,000", region: "USA-West", purchase_freq: "5" },
-        { customer_id: "SYN-00003", age: "35", income: "$67,000", region: "EU-Central", purchase_freq: "8" },
-        { customer_id: "SYN-00001", age: "29", income: "$48,000", region: "India-North", purchase_freq: "12" },
-        { customer_id: "SYN-00002", age: "42", income: "$91,000", region: "USA-West", purchase_freq: "5" },
-        { customer_id: "SYN-00003", age: "35", income: "$67,000", region: "EU-Central", purchase_freq: "8" },
-        { customer_id: "SYN-00001", age: "29", income: "$48,000", region: "India-North", purchase_freq: "12" },
-        { customer_id: "SYN-00002", age: "42", income: "$91,000", region: "USA-West", purchase_freq: "5" },
         { customer_id: "SYN-00003", age: "35", income: "$67,000", region: "EU-Central", purchase_freq: "8" }
       ],
       badge: {
@@ -169,14 +160,6 @@ const prompts: PromptData[] = [
     resultData: {
       type: "adversarial",
       rows: [
-        { timestamp: "2026-02-13 10:00:00", user_action: "purchase", session_id: "NULL", device: "mobile", expected_label: "fraud" },
-        
-        { timestamp: "2026-02-13 10:00:00", user_action: "purchase", session_id: "NULL", device: "mobile", expected_label: "fraud" }
-        ,
-        
-        { timestamp: "2026-02-13 10:00:00", user_action: "purchase", session_id: "NULL", device: "mobile", expected_label: "fraud" }
-        ,
-        
         { timestamp: "2026-02-13 10:00:00", user_action: "purchase", session_id: "NULL", device: "mobile", expected_label: "fraud" }
       ],
       breakingCase: {
@@ -189,7 +172,6 @@ const prompts: PromptData[] = [
     visualTouch: "modelBreak"
   },
   {
-
     id: 5,
     prompt: "Generate safe synthetic data to test worst-case business outcomes",
     processingElements: ["Business Risk Simulator", "Crisis Mode", "Timeline"],
@@ -213,9 +195,42 @@ const prompts: PromptData[] = [
   }
 ];
 
+const BarChart = ({ values, colors }: { values: number[]; colors: string[] }) => (
+  <div className="bar-chart">
+    {values.map((val, idx) => (
+      <div key={idx} className="bar-wrapper">
+        <div className="bar-container">
+          <div className="bar" style={{ height: `${val}%`, backgroundColor: colors[idx] || '#00ffff', animationDelay: `${idx * 0.1}s` }} />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const LineChart = ({ dataPoints }: { dataPoints: number[] }) => {
+  const maxVal = Math.max(...dataPoints);
+  const points = dataPoints.map((val, idx) => `${(idx / (dataPoints.length - 1)) * 100},${100 - (val / maxVal) * 90}`).join(' ');
+  return (
+    <svg className="line-chart" viewBox="0 0 100 40" preserveAspectRatio="none">
+      <polyline points={points} className="line-plot" />
+      {dataPoints.map((val, idx) => (
+        <circle key={idx} cx={(idx / (dataPoints.length - 1)) * 100} cy={100 - (val / maxVal) * 90} r="1.5" className="plot-point" style={{ animationDelay: `${idx * 0.05}s` }} />
+      ))}
+    </svg>
+  );
+};
+
+const HeatmapGrid = ({ rows, cols }: { rows: number; cols: number }) => (
+  <div className="heatmap-grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+    {[...Array(rows * cols)].map((_, idx) => (
+      <div key={idx} className="heatmap-cell" style={{ animationDelay: `${(idx % 5) * 0.05}s` }} />
+    ))}
+  </div>
+);
+
 const SyntheticDataAnimation = () => {
   const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
-  const [phase, setPhase] = useState<'idle' | 'typing' | 'expanding' | 'processing' | 'result' | 'collapsing'>('typing');
+  const [phase, setPhase] = useState<'typing' | 'expanding' | 'processing' | 'result' | 'collapsing'>('typing');
   const [typedText, setTypedText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
   const [counter, setCounter] = useState(0);
@@ -223,7 +238,6 @@ const SyntheticDataAnimation = () => {
 
   const currentPrompt = prompts[currentPromptIndex];
 
-  // Cursor blink effect
   useEffect(() => {
     const interval = setInterval(() => {
       setShowCursor((prev) => !prev);
@@ -231,7 +245,6 @@ const SyntheticDataAnimation = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Main animation loop
   useEffect(() => {
     let timeout: NodeJS.Timeout;
 
@@ -239,23 +252,23 @@ const SyntheticDataAnimation = () => {
       if (typedText.length < currentPrompt.prompt.length) {
         timeout = setTimeout(() => {
           setTypedText(currentPrompt.prompt.slice(0, typedText.length + 1));
-        }, 30);
+        }, 40);
       } else {
         timeout = setTimeout(() => {
           setPhase('expanding');
           setIsExpanded(true);
-        }, 500);
+        }, 800);
       }
     } else if (phase === 'expanding') {
-       timeout = setTimeout(() => {
-         setPhase('processing');
-         setCounter(0);
-       }, 800); // Wait for CSS transition
+      timeout = setTimeout(() => {
+        setPhase('processing');
+        setCounter(0);
+      }, 800);
     } else if (phase === 'processing') {
       if (counter < 100) {
         timeout = setTimeout(() => {
-          setCounter((prev) => prev + 2);
-        }, 20);
+          setCounter((prev) => prev + 1.5);
+        }, 25);
       } else {
         timeout = setTimeout(() => {
           setPhase('result');
@@ -265,153 +278,303 @@ const SyntheticDataAnimation = () => {
       timeout = setTimeout(() => {
         setPhase('collapsing');
         setIsExpanded(false);
-      }, 5000);
+      }, 6000);
     } else if (phase === 'collapsing') {
       timeout = setTimeout(() => {
         setTypedText('');
         setCurrentPromptIndex((prev) => (prev + 1) % prompts.length);
         setPhase('typing');
-      }, 1000); // Wait for CSS transition
+      }, 1000);
     }
 
     return () => clearTimeout(timeout);
   }, [phase, typedText, currentPrompt, counter, currentPromptIndex]);
 
+  const BarChart = ({ values, colors }: { values: number[]; colors: string[] }) => (
+    <div className="bar-chart">
+      {values.map((val, idx) => (
+        <div key={idx} className="bar-wrapper">
+          <div className="bar-container">
+            <div className="bar" style={{ height: `${val}%`, backgroundColor: colors[idx] || '#00ffff', animationDelay: `${idx * 0.1}s` }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
+  const LineChart = ({ dataPoints }: { dataPoints: number[] }) => {
+    const maxVal = Math.max(...dataPoints);
+    const points = dataPoints.map((val, idx) => `${(idx / (dataPoints.length - 1)) * 100},${100 - (val / maxVal) * 90}`).join(' ');
+    return (
+      <svg className="line-chart" viewBox="0 0 100 40" preserveAspectRatio="none">
+        <polyline points={points} className="line-plot" />
+        {dataPoints.map((val, idx) => (
+          <circle key={idx} cx={(idx / (dataPoints.length - 1)) * 100} cy={100 - (val / maxVal) * 90} r="1.5" className="plot-point" style={{ animationDelay: `${idx * 0.05}s` }} />
+        ))}
+      </svg>
+    );
+  };
+
+  const HeatmapGrid = ({ rows, cols }: { rows: number; cols: number }) => (
+    <div className="heatmap-grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+      {[...Array(rows * cols)].map((_, idx) => (
+        <div key={idx} className="heatmap-cell" style={{ animationDelay: `${(idx % 5) * 0.05}s` }} />
+      ))}
+    </div>
+  );
+
   return (
-    <div className={`synthetic-data-container font-sans text-sm ${isExpanded ? 'expanded' : 'slim'}`}>
-      <div className={`background-grid ${isExpanded ? 'opacity-50' : 'opacity-0'}`}></div>
-      
+    <div className={`synthetic-data-container ${isExpanded ? 'expanded' : 'slim'}`}>
+      <div className="background-grid"></div>
+      <div className="data-particles">
+        {[...Array(20)].map((_, i) => (
+          <div key={i} className="particle" style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+            animationDelay: `${Math.random() * 3}s`
+          }} />
+        ))}
+      </div>
+
       <div className="content-wrapper">
-        {/* Input Area - Always Visible, morphs position */}
         <div className={`input-area ${isExpanded ? 'expanded-input' : 'slim-input'}`}>
           <div className="input-icon">
-            {phase === 'typing' || phase === 'collapsing' ? <Icons.Search /> : <Icons.Lightning />}
+            {phase === 'processing' ? <Icons.Lightning /> : <Icons.Search />}
           </div>
           <div className="input-text-container">
-            <span className="typed-text text-gray-200">{typedText}</span>
-            {phase === 'typing' && showCursor && <span className="cursor text-[#5372FF]">|</span>}
-            {typedText === '' && phase === 'typing' && <span className="placeholder-text text-gray-500">Ask anything...</span>}
+            <span className="typed-text">{typedText}</span>
+            {phase === 'typing' && showCursor && <span className="cursor">|</span>}
           </div>
           <div className={`input-action ${typedText.length > 0 ? 'active' : ''}`}>
-             <div className="send-button">
-               <Icons.ArrowUp />
-             </div>
+            <div className="send-button"><Icons.ArrowUp /></div>
           </div>
         </div>
 
-        {/* Dashboard Content - Only visible when expanded */}
         <div className={`dashboard-content ${isExpanded ? 'visible' : 'hidden'}`}>
-           <div className="main-panel">
-            {/* Header Status */}
-            <div className="panel-header">
-               <div className="console-status">
-                <span className={`status-dot ${phase === 'processing' ? 'processing' : phase === 'result' ? 'success' : ''}`}></span>
-                <span className="status-text">
-                  {phase === 'expanding' && 'Initializing...'}
-                  {phase === 'processing' && 'Generating...'}
-                  {phase === 'result' && 'Complete'}
-                </span>
+          <div className="panel-header">
+            <div className="flex items-center gap-3">
+               <div className="relative w-6 h-6">
+                 <Image src="/genuity-logo.png" alt="Genuity" fill className="object-contain" />
+               </div>
+               <span className="font-semibold text-white tracking-wide text-sm">Genuity Synth</span>
+            </div>
+            <div className="console-status">
+              <span className={`status-dot ${phase === 'processing' ? 'processing' : phase === 'result' ? 'success' : ''}`} />
+              <span className="status-text">
+                {phase === 'expanding' && 'Initializing...'}
+                {phase === 'processing' && 'Generating...'}
+                {phase === 'result' && 'Complete'}
+              </span>
+            </div>
+          </div>
+
+          {phase === 'processing' && (
+            <div className="processing-view">
+              <div className="processing-center">
+                <div className="ai-loader">
+                  <div className="spinner"></div>
+                  <div className="brain-icon"><Icons.Brain /></div>
+                </div>
+                <div className="generating-text">Synthesizing Data...</div>
+                <div className="progress-container">
+                  <div className="progress-bar-fill" style={{ width: `${counter}%` }} />
+                </div>
+                <div className="process-steps">
+                  {currentPrompt.processingElements.map((element, idx) => (
+                    <span key={idx} className="step-tag" style={{ animationDelay: `${idx * 0.1}s` }}>
+                      {element}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
+          )}
 
-            {phase === 'processing' && (
-              <div className="processing-view">
-                 <div className="processing-center">
-                    <div className="ai-loader">
-                       <div className="spinner"></div>
-                       <Icons.Brain />
+          {phase === 'result' && (
+            <div className="result-view">
+              {currentPrompt.resultData.type === 'edgeCase' && (
+                <div className="result-grid">
+                  <div className="result-left">
+                    <h3>Probability Distribution</h3>
+                    <div className="probability-chart">
+                      <div className="prob-bar" style={{ height: '85%' }}><span>Normal Cases (99.99%)</span></div>
+                      <div className="prob-bar rare" style={{ height: '5%' }}><span>Rare (0.01%)</span></div>
                     </div>
-                    <div className="generating-text">Synthesizing Data...</div>
-                    <div className="progress-container">
-                       <div className="progress-bar-fill" style={{ width: `${counter}%` }}></div>
+                  </div>
+                  <div className="result-right">
+                    <div className="highlight-card">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Icons.Pin />
+                        <h4>{currentPrompt.resultData.highlight?.title}</h4>
+                      </div>
+                      <ul className="detail-list">
+                        {currentPrompt.resultData.highlight?.details.map((d, i) => (
+                          <li key={i}><span className="bullet"><Icons.Lightning /></span>{d}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <div className="process-steps">
-                      {currentPrompt.processingElements.map((element, idx) => (
-                        <span key={idx} className="step-tag" style={{ animationDelay: `${idx * 0.1}s` }}>{element}</span>
+                    <div className="data-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>User ID</th>
+                            <th>Amount</th>
+                            <th>Anomaly</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {currentPrompt.resultData.rows?.map((row, i) => (
+                            <tr key={i} className="anomaly-row">
+                              <td>{row.user_id}</td>
+                              <td>{row.transaction_amt}</td>
+                              <td><span className="badge-alert">{row.anomaly_flag}</span></td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {currentPrompt.resultData.type === 'stress' && (
+                <div className="result-grid">
+                  <div className="result-left">
+                    <h3>Traffic Simulation</h3>
+                    <LineChart dataPoints={[10, 25, 45, 70, 95, 80, 60, 40]} />
+                    <div className="metric-label">Requests/sec Timeline</div>
+                  </div>
+                  <div className="result-right">
+                    <h3>System Impact</h3>
+                    <div className="stress-stats">
+                      {currentPrompt.resultData.stats?.map((stat, i) => (
+                        <div key={i} className="stat-card alert-stat">
+                          <div className="stat-label">{stat.label}</div>
+                          <div className="stat-value alert">{stat.value}</div>
+                        </div>
                       ))}
                     </div>
-                 </div>
-              </div>
-            )}
+                    <div className="alert-box">
+                      <div className="flex items-center gap-2 mb-2">
+                         <Icons.AlertTriangle />
+                         <h4>{currentPrompt.resultData.scenario?.title}</h4>
+                      </div>
+                      <ul className="detail-list">
+                        {currentPrompt.resultData.scenario?.details?.map((d, i) => (
+                          <li key={i}><span className="bullet"><Icons.AlertTriangle /></span>{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              )}
 
-            {phase === 'result' && (
-              <div className={`result-view fade-in visual-${currentPrompt.visualTouch}`}>
-                 <div className="result-card">
-                    <div className="result-header">
-                      <div className="result-title">
-                        {currentPrompt.resultData.type === 'edgeCase' && <Icons.Pin />}
-                        {currentPrompt.resultData.type === 'stress' && <Icons.AlertTriangle />}
-                        {currentPrompt.resultData.type === 'realistic' && <Icons.Lock />}
-                        {currentPrompt.resultData.type === 'adversarial' && <Icons.Brain />}
-                        {currentPrompt.resultData.type === 'worstCase' && <Icons.Shield />}
-                        <span>Generated Output</span>
+              {currentPrompt.resultData.type === 'realistic' && (
+                <div className="result-grid">
+                  <div className="result-left">
+                    <h3>Population Distribution</h3>
+                    <HeatmapGrid rows={4} cols={5} />
+                    <div className="metric-label">5M+ Synthetic Records</div>
+                  </div>
+                  <div className="result-right">
+                    <div className="data-table">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Customer ID</th>
+                            <th>Age</th>
+                            <th>Income</th>
+                            <th>Region</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {currentPrompt.resultData.rows?.slice(0, 3).map((row, i) => (
+                            <tr key={i}>
+                              <td>{row.customer_id}</td>
+                              <td>{row.age}</td>
+                              <td>{row.income}</td>
+                              <td>{row.region}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div className="privacy-badge">
+                      <div className="badge-icon flex justify-center"><Icons.Lock /></div>
+                      <h4>{currentPrompt.resultData.badge?.title}</h4>
+                      <ul className="badge-items">
+                        {currentPrompt.resultData.badge?.items?.map((item, i) => (
+                          <li key={i} className="flex items-center gap-2 justify-center"><Icons.CheckCircle /> {item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {currentPrompt.resultData.type === 'adversarial' && (
+                <div className="result-grid">
+                  <div className="result-left">
+                    <h3>Model Accuracy</h3>
+                    <BarChart values={[30, 95]} colors={['#ef4444', '#10b981']} />
+                    <div className="model-labels">
+                      <div className="label weak">Weak Model</div>
+                      <div className="label strong">Strong Model</div>
+                    </div>
+                  </div>
+                  <div className="result-right">
+                    <div className="breaking-card">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Icons.Brain />
+                        <h4>{currentPrompt.resultData.breakingCase?.title}</h4>
                       </div>
-                      <div className="result-meta">
-                         <span className="meta-tag">JSON</span>
-                         <span className="meta-tag">CSV</span>
-                         <span className="meta-tag success">Verified</span>
+                      <ul className="detail-list">
+                        {currentPrompt.resultData.breakingCase?.details.map((d, i) => (
+                          <li key={i}><span className="bullet"><Icons.Lightning /></span>{d}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="model-comparison">
+                      <div className="model weak">
+                        <div className="model-result fail flex items-center justify-center gap-1"><Icons.XCircle /> {currentPrompt.resultData.breakingCase?.weakModel}</div>
+                        <span>Vulnerable</span>
+                      </div>
+                      <div className="model strong">
+                        <div className="model-result pass flex items-center justify-center gap-1"><Icons.CheckCircle /> {currentPrompt.resultData.breakingCase?.strongModel}</div>
+                        <span>Protected</span>
                       </div>
                     </div>
-                    
-                    <div className="result-body">
-                       {/* (Reuse the same rendering logic as before for tables/charts, simplified for brevity) */}
-                       {currentPrompt.resultData.type === 'edgeCase' && (
-                          <div className="data-preview">
-                             <div className="highlight-box">
-                                <h4>{currentPrompt.resultData.highlight?.title}</h4>
-                                <ul className="detail-list">
-                                   {currentPrompt.resultData.highlight?.details.map((d, i) => <li key={i}>{d}</li>)}
-                                </ul>
-                             </div>
-                             <div className="mini-table">
-                                {/* Simplified table render */}
-                                {currentPrompt.resultData.rows?.map((row, i) => (
-                                   <div key={i} className="mini-row">
-                                      <span>{row.user_id}</span>
-                                      <span className="val-danger">{row.anomaly_flag}</span>
-                                   </div>
-                                ))}
-                             </div>
-                          </div>
-                       )}
-                       {/* Add other cases similarly or keep them generic for now to fit the prompt limits efficiently */}
-                       {currentPrompt.resultData.type !== 'edgeCase' && (
-                         <div className="generic-result">
-                            {currentPrompt.resultData.rows && (
-                               <div className="mini-table">
-                                 {currentPrompt.resultData.rows.slice(0, 3).map((row, i) => (
-                                    <div key={i} className="mini-row">
-                                       {Object.values(row).slice(0, 2).map((val, j) => <span key={j}>{val}</span>)}
-                                    </div>
-                                 ))}
-                               </div>
-                            )}
-                            {currentPrompt.resultData.stats && (
-                               <div className="stats-grid">
-                                  {currentPrompt.resultData.stats.map((s, i) => (
-                                     <div key={i} className="stat-item">
-                                        <div className="stat-lbl">{s.label}</div>
-                                        <div className="stat-val">{s.value}</div>
-                                     </div>
-                                  ))}
-                               </div>
-                            )}
-                            {currentPrompt.resultData.scenario && (
-                               <div className="highlight-box alert">
-                                  <h4>{currentPrompt.resultData.scenario.title}</h4>
-                                   <ul className="detail-list">
-                                   {currentPrompt.resultData.scenario.details?.map((d, i) => <li key={i}>{d}</li>)}
-                                </ul>
-                               </div>
-                            )}
-                            {/* Shorten logic for other types to keep file manageable */}
-                         </div>
-                       )}
+                  </div>
+                </div>
+              )}
+
+              {currentPrompt.resultData.type === 'worstCase' && (
+                <div className="result-grid">
+                  <div className="result-left">
+                    <h3>Crisis Timeline</h3>
+                    <LineChart dataPoints={[100, 85, 65, 45, 30, 20, 10]} />
+                    <div className="metric-label">Day 1 → Day 90 Projection</div>
+                  </div>
+                  <div className="result-right">
+                    <div className="metrics-grid">
+                      {currentPrompt.resultData.scenario?.metrics?.map((metric, i) => (
+                        <div key={i} className={`metric-box ${metric.trend}`}>
+                          <div className="metric-label">{metric.label}</div>
+                          <div className={`metric-value ${metric.trend}`}>{metric.value}</div>
+                          <div className="trend-icon">{metric.trend === 'up' ? <Icons.TrendingUp /> : <Icons.TrendingDown />}</div>
+                        </div>
+                      ))}
                     </div>
-                 </div>
-              </div>
-            )}
-           </div>
+                    <div className="safety-badge">
+                      <div className="badge-icon flex justify-center"><Icons.Shield /></div>
+                      <h4>{currentPrompt.resultData.badge?.title}</h4>
+                      <p>{currentPrompt.resultData.badge?.subtitle}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
