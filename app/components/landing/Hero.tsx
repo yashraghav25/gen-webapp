@@ -1,5 +1,7 @@
 'use client';
 
+import { ChatInput } from './ChatInput';
+
 const Hero = () => {
   return (
     <section className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-32 pb-16 overflow-hidden bg-white">
@@ -13,6 +15,13 @@ const Hero = () => {
         <h1 className="text-5xl md:text-5xl  tracking-tight text-gray-900 mb-8 leading-tight">
           Generate Scalable, Production-Grade Datasets from Simple Prompts
         </h1>
+
+        <div className="w-full max-w-3xl px-4">
+          <ChatInput onSend={(message) => {
+            const encodedMessage = encodeURIComponent(message);
+            window.location.href = `https://vulpix.genuitydata.com?q=${encodedMessage}`;
+          }} />
+        </div>
       </div>
     </section>
   );
