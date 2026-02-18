@@ -3,14 +3,16 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 const Header = () => {
+  const router = useRouter();
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 bg-white/80 backdrop-blur-md border-b border-gray-100">
       <div className="flex items-center gap-2">
         {/* Logo Placeholder - replaced with actual logo when available */}
-        <div className="flex items-center gap-2 font-bold text-xl tracking-tight text-gray-900">
-          <Image src="/genuity-logo.png" alt="Logo" width={120} height={40} />
+        <div className="flex items-center gap-2 font-bold text-xl tracking-tight text-gray-900 hover:cursor-pointer">
+          <Image src="/genuity-logo.png" alt="Logo" width={120} height={40} onClick={() => router.push('/')} />
         </div>
       </div>
 
