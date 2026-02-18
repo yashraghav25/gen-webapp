@@ -1,9 +1,5 @@
 'use client';
 
-import React from 'react';
-import { Button } from '@/app/components/ui/Button';
-import SyntheticDataAnimation from './SyntheticDataAnimation';
-
 const Hero = () => {
   return (
     <section className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-32 pb-16 overflow-hidden bg-white">
@@ -14,14 +10,9 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 flex flex-col items-center max-w-6xl mx-auto text-center w-full">
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-gray-900 mb-8 leading-tight">
-          Experience the <span className="bg-clip-text bg-gradient-to-r text-black">synthetic data</span>
+        <h1 className="text-5xl md:text-5xl  tracking-tight text-gray-900 mb-8 leading-tight">
+          Generate Scalable, Production-Grade Datasets from Simple Prompts
         </h1>
-
-        {/* Animation Component */}
-        <div className="w-full max-w-5xl mx-auto">
-          <SyntheticDataAnimation />
-        </div>
       </div>
     </section>
   );
