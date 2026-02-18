@@ -76,12 +76,12 @@ const AboutPage = () => {
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <Link href="https://vulpix.genuitydata.com">
-              <button className="px-8 py-3 bg-blue-600 text-white font-medium rounded-full hover:bg-blue-700 transition-colors">
+              <button className="px-8 py-3 bg-blue-600 text-white font-medium rounded-full hover:bg-blue-700 transition-colors hover:cursor-pointer">
                 {hero.cta.primary}
               </button>
             </Link>
             <Link href="/contact-us">
-            <button className="px-8 py-3 bg-white text-neutral-900 border border-neutral-200 font-medium rounded-full hover:bg-neutral-50 transition-colors">
+            <button className="px-8 py-3 bg-white text-neutral-900 border border-neutral-200 font-medium rounded-full hover:bg-neutral-50 transition-colors hover:cursor-pointer">
               {hero.cta.secondary}
             </button></Link>
           </motion.div>

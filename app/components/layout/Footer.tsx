@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
+import router from 'next/router';
 // Removed lucide-react imports for specialized brand icons
 
 const Footer = () => {
@@ -29,7 +30,8 @@ const Footer = () => {
             </p>
 
             <div className="flex items-center gap-4">
-              <button className="px-6 py-2 bg-white text-black font-medium rounded-lg hover:bg-neutral-200 transition-colors text-sm">
+              <button className="px-6 py-2 bg-white text-black font-medium rounded-lg hover:bg-neutral-200 transition-colors text-sm hover:cursor-pointer"
+              onClick={() => router.push('/contact-us')}>
                 Contact
               </button>
               
