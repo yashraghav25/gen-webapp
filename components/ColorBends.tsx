@@ -267,7 +267,6 @@ export default function ColorBends({
 
     const arr = (colors || []).filter(Boolean).slice(0, MAX_COLORS).map(toVec3);
     for (let i = 0; i < MAX_COLORS; i++) {
-        // @ts-ignore
       const vec = material.uniforms.uColors.value[i];
       if (i < arr.length) vec.copy(arr[i]);
       else vec.set(0, 0, 0);
