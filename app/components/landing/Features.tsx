@@ -149,7 +149,7 @@ const Features = () => {
                 {/* Left: Without Genuity */}
                 <div className="relative p-8 md:p-12 border-b md:border-b-0 md:border-r border-neutral-100 flex flex-col">
                     <div className="mb-6">
-                        <span className="text-red-500 font-semibold text-sm uppercase tracking-wider">Without Genuity</span>
+                        {/* <span className="text-red-500 font-semibold text-sm uppercase tracking-wider">Without Genuity</span> */}
                     </div>
                     
                     <div className="flex-1 relative w-full h-[300px] md:h-full min-h-[300px]">
@@ -182,7 +182,7 @@ const Features = () => {
                 {/* Right: With Genuity */}
                 <div className="relative p-8 md:p-12 flex flex-col bg-slate-50/30">
                      <div className="mb-6">
-                        <span className="text-emerald-500 font-semibold text-sm uppercase tracking-wider">With Genuity</span>
+                        {/* <span className="text-emerald-500 font-semibold text-sm uppercase tracking-wider">With Genuity</span> */}
                     </div>
 
                     <div className="flex-1 relative w-full h-[300px] md:h-full min-h-[300px]">
