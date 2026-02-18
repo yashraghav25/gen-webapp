@@ -9,7 +9,7 @@ const Features = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true, amount: 0.3 }}
-      className="flex flex-col items-center justify-center min-h-screen bg-neutral-950 text-white px-4 py-16"
+      className="relative z-10 flex flex-col items-center justify-center min-h-screen bg-neutral-950 text-white px-4 py-16"
     >
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-6">

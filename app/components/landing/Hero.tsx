@@ -4,7 +4,7 @@ import { ChatInput } from './ChatInput';
 import ColorBends from '@/components/ColorBends';
 const Hero = () => {
   return (
-    <section className="relative flex flex-col items-center justify-center min-h-screen px-4 pt-32 pb-16 overflow-hidden bg-white">
+    <section className="sticky top-0 h-screen flex flex-col items-center justify-center px-4 pt-32 pb-16 overflow-hidden bg-white">
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute inset-0 w-full h-full opacity-50">
