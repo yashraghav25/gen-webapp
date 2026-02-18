@@ -4,6 +4,7 @@ import Features from "./components/landing/Features";
 import Problems from "./components/landing/Problems";
 import HowItWorks from "./components/landing/HowItWorks";
 import HowItHelps from "./components/landing/HowItHelps";
+import Benchmarks from "./components/landing/Benchmarks";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Problems />
       <HowItWorks />
       <HowItHelps />
+      <Benchmarks />
     </main>
   );
 }
