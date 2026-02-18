@@ -10,7 +10,7 @@ const Header = () => {
       <div className="flex items-center gap-2">
         {/* Logo Placeholder - replaced with actual logo when available */}
         <div className="flex items-center gap-2 font-bold text-xl tracking-tight text-gray-900">
-          <Image src="/genuity-logo.png" alt="Logo" width={80} height={80} />
+          <Image src="/genuity-logo.png" alt="Logo" width={120} height={40} />
         </div>
       </div>
 

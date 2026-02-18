@@ -6,6 +6,7 @@ import HowItWorks from "./components/landing/HowItWorks";
 import HowItHelps from "./components/landing/HowItHelps";
 import Benchmarks from "./components/landing/Benchmarks";
 import PythonSDK from "./components/landing/PythonSDK";
+import Footer from "./components/layout/Footer";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <HowItHelps />
       <Benchmarks />
       <PythonSDK />
+      <Footer />
     </main>
   );
 }
