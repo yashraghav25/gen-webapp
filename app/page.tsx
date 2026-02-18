@@ -5,6 +5,7 @@ import Problems from "./components/landing/Problems";
 import HowItWorks from "./components/landing/HowItWorks";
 import HowItHelps from "./components/landing/HowItHelps";
 import Benchmarks from "./components/landing/Benchmarks";
+import PythonSDK from "./components/landing/PythonSDK";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <HowItWorks />
       <HowItHelps />
       <Benchmarks />
+      <PythonSDK />
     </main>
   );
 }
