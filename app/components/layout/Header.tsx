@@ -27,7 +27,7 @@ const Header = () => {
           About Us
         </Link>
         
-        <Link href="/try-vulpix" className="ml-4">
+        <Link href="https://vulpix.genuitydata.com" className="ml-4">
           <button className="px-5 py-2 rounded-full bg-[#5D5FEF] hover:bg-[#4B4DDF] text-white text-sm font-medium transition-colors flex items-center gap-1">
             Try Vulpix
             <svg 
