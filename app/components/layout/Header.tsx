@@ -16,18 +16,20 @@ const Header = () => {
         </div>
       </div>
 
-      <nav className="hidden md:flex items-center gap-8">
-        <Link href="/solutions" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-          Solutions
-        </Link>
-        <Link href="/docs" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-          Docs
-        </Link>
-        <Link href="/about-us" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-          About Us
-        </Link>
+      <div className="flex items-center gap-4">
+        <nav className="hidden md:flex items-center gap-8">
+          <Link href="/solutions" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            Solutions
+          </Link>
+          <Link href="/docs" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            Docs
+          </Link>
+          <Link href="/about-us" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            About Us
+          </Link>
+        </nav>
         
-        <Link href="https://vulpix.genuitydata.com" className="ml-4">
+        <Link href="https://vulpix.genuitydata.com">
           <button className="px-5 py-2 rounded-full bg-[#5D5FEF] hover:bg-[#4B4DDF] text-white text-sm font-medium transition-colors flex items-center gap-1">
             Try Vulpix
             <svg 
@@ -40,14 +42,7 @@ const Header = () => {
             </svg>
           </button>
         </Link>
-      </nav>
-
-      {/* Mobile Menu Button - can be implemented later */}
-      <button className="md:hidden p-2 text-gray-600">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      </div>
     </header>
   );
 };
