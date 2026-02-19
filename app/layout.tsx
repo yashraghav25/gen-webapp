@@ -21,8 +21,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Genuity - Synesthetic Data Experience",
-  description: "Unlock the full potential of your data with our intuitive and powerful platform.",
+  title: "Genuity",
+  description: "Generate Production-Grade Datasets from Simple Prompts",
+  icons: {
+    icon: '/genuity-favicon.png', // /public/genuity-favicon.png
+    shortcut: '/genuity-favicon.png',
+    apple: '/genuity-favicon.png',
+  },
 };
 
 export default function RootLayout({
