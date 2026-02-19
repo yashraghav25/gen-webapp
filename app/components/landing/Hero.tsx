@@ -25,7 +25,7 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 flex flex-col items-center max-w-6xl mx-auto text-center w-full">
-        <h1 className="text-5xl md:text-5xl  tracking-tight text-gray-900 mb-8 leading-tight">
+        <h1 className="text-3xl md:text-6xl  tracking-tight text-gray-900 mb-8 leading-tight max-w-4xl mx-auto">
           Generate Production-Grade Datasets from Simple Prompts
         </h1>
 

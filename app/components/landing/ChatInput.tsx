@@ -13,7 +13,7 @@ interface ChatInputProps {
 
 export function ChatInput({
   onSend,
-  placeholder = 'Generate a dataset calculating the weather...',
+  placeholder = 'Generate a dataset...',
   disabled = false,
   message = '',
   onMessageChange
@@ -66,7 +66,7 @@ export function ChatInput({
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto">
-      <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm transition-shadow focus-within:shadow-md">
+      <div className="rounded-2xl border border-neutral-200 bg-white p-3 md:p-4 shadow-sm transition-shadow focus-within:shadow-md">
         {/* Top Row */}
         <div className="flex items-start gap-3">
           <textarea
@@ -77,7 +77,7 @@ export function ChatInput({
             placeholder={placeholder}
             rows={1}
             disabled={disabled}
-            className="flex-1 resize-none bg-transparent text-base text-neutral-900 placeholder:text-neutral-400 focus:outline-none min-h-10 py-1"
+            className="flex-1 resize-none bg-transparent text-xs md:text-base text-neutral-900 placeholder:text-neutral-400 focus:outline-none min-h-[40px] py-2 md:py-1"
           />
 
           {/* Send Button */}
