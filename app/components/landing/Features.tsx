@@ -106,7 +106,7 @@ const Features = () => {
         </p>
 
         {/* Tabs */}
-        <div className="flex flex-wrap justify-center gap-8 mb-12 w-full max-w-5xl border-b border-neutral-200 pb-1">
+        <div className="flex flex-nowrap md:flex-wrap overflow-x-auto md:overflow-visible justify-start md:justify-center gap-4 md:gap-8 mb-12 w-full max-w-5xl border-b border-neutral-200 pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {FEATURES.map((feature, index) => {
             const Icon = feature.icon;
             const isActive = index === activeTab;
@@ -123,12 +123,12 @@ const Features = () => {
               <button
                 key={feature.id}
                 onClick={handleClick}
-                className={`relative pb-4 px-2 flex items-center gap-2 text-sm font-medium transition-colors duration-300 ${
+                className={`relative pb-4 px-2 shrink-0 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-300 min-w-[45%] md:min-w-0 ${
                   isActive ? 'text-blue-600' : 'text-neutral-500 hover:text-neutral-700'
                 }`}
               >
                 <Icon size={18} />
-                {feature.label}
+                <span className="whitespace-nowrap">{feature.label}</span>
                 {isActive && (
                   <motion.div
                     layoutId="activeTabIndicator"
