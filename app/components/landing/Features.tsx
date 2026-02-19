@@ -147,7 +147,7 @@ const Features = () => {
         <div className="w-full max-w-6xl rounded-3xl border border-blue-200 bg-white p-2 shadow-lg shadow-blue-50/50">
             <div className="rounded-2xl border border-blue-100 bg-white overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[500px]">
                 {/* Left: Without Genuity */}
-                <div className="relative p-8 md:p-12 border-b md:border-b-0 md:border-r border-neutral-100 flex flex-col">
+                <div className="relative p-4 md:p-12 border-b md:border-b-0 md:border-r border-neutral-100 flex flex-col">
                     <div className="mb-6">
                         {/* <span className="text-red-500 font-semibold text-sm uppercase tracking-wider">Without Genuity</span> */}
                     </div>
@@ -167,7 +167,7 @@ const Features = () => {
                                         src={FEATURES[activeTab].withoutImage} 
                                         alt="Without Genuity" 
                                         fill 
-                                        className="object-contain object-top-left"
+                                        className="object-contain md:object-top-left"
                                     />
                                     {/* Placeholder if image fails or doesn't exist yet */}
                                     <div className="absolute inset-0 bg-red-50/10 flex items-center justify-center -z-10">
@@ -180,7 +180,7 @@ const Features = () => {
                 </div>
 
                 {/* Right: With Genuity */}
-                <div className="relative p-8 md:p-12 flex flex-col bg-slate-50/30">
+                <div className="relative p-4 md:p-12 flex flex-col bg-slate-50/30">
                      <div className="mb-6">
                         {/* <span className="text-emerald-500 font-semibold text-sm uppercase tracking-wider">With Genuity</span> */}
                     </div>
@@ -200,7 +200,7 @@ const Features = () => {
                                         src={FEATURES[activeTab].withImage} 
                                         alt="With Genuity" 
                                         fill 
-                                        className="object-contain object-top-left"
+                                        className="object-contain md:object-top-left"
                                     />
                                      {/* Placeholder */}
                                      <div className="absolute inset-0 bg-emerald-50/10 flex items-center justify-center -z-10">
