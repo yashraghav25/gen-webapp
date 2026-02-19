@@ -58,12 +58,21 @@ const Benchmarks = () => {
                   Since they are "whole images" from Figma, they likely have their own aspect ratios.
                   I'll use w-full and h-auto to respect the SVG's intrinsic size.
                */}
+              {/* Desktop Image */}
               <Image
                 src={item.image}
                 alt={item.alt}
                 width={1200}
                 height={600}
-                className="w-full h-auto object-cover"
+                className="hidden md:block w-full h-auto object-cover"
+              />
+              {/* Mobile Image */}
+              <Image
+                src={item.image.replace('.svg', '-mobile.svg')}
+                alt={item.alt}
+                width={600}
+                height={800}
+                className="block md:hidden w-full h-auto object-cover"
               />
             </motion.div>
           ))}
