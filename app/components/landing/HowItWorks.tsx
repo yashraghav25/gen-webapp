@@ -32,16 +32,27 @@ const HowItWorks = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative w-full aspect-2/1 min-h-[400px] flex items-center justify-center"
+          className="relative w-full md:aspect-2/1 min-h-0 md:min-h-[400px] flex items-center justify-center mt-8 md:mt-0"
         >
              {/* Using standard img for SVG to avoid Next.js Image dimension enforcement issues if aspect ratio isn't perfectly known, 
                 but Image is better for performance. I'll use Image with generic fill for responsiveness. */}
+            {/* Desktop Diagram */}
             <Image 
                 src="/landing-flowchart.svg" 
                 alt="How Genuity Works Diagram" 
                 width={1200}
                 height={600}
-                className="w-full h-auto object-contain"
+                className="hidden md:block w-full h-auto object-contain"
+                priority={false}
+            />
+
+            {/* Mobile Diagram */}
+            <Image 
+                src="/landing-flowchart-mobile.png" 
+                alt="How Genuity Works Diagram Mobile" 
+                width={600}
+                height={800}
+                className="block md:hidden w-full h-auto object-contain"
                 priority={false}
             />
         </motion.div>
