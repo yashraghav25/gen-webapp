@@ -48,7 +48,7 @@ const HowItHelps = () => {
           </h2>
 
           {/* Tabs */}
-          <div className="flex flex-wrap justify-center gap-8 border-b border-neutral-200 w-full max-w-2xl">
+          <div className="flex flex-nowrap md:flex-wrap overflow-x-auto md:overflow-visible justify-start md:justify-center gap-4 md:gap-8 border-b border-neutral-200 w-full max-w-2xl px-4 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {TABS.map((tab, index) => {
               const Icon = tab.icon;
               const isActive = index === activeTab;
@@ -57,12 +57,12 @@ const HowItHelps = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(index)}
-                  className={`relative pb-4 px-4 flex items-center gap-2 text-sm font-medium transition-colors duration-300 ${
+                  className={`relative pb-4 px-4 shrink-0 flex items-center justify-center gap-2 text-sm font-medium transition-colors duration-300 min-w-[60%] md:min-w-0 ${
                     isActive ? 'text-blue-600' : 'text-neutral-500 hover:text-neutral-700'
                   }`}
                 >
                   <Icon size={18} />
-                  {tab.label}
+                  <span className="whitespace-nowrap">{tab.label}</span>
                   {isActive && (
                     <motion.div
                       layoutId="activeHelpTab"
@@ -79,7 +79,7 @@ const HowItHelps = () => {
         </motion.div>
 
         {/* Content Content */}
-        <div className="w-full max-w-5xl relative aspect-video md:aspect-2/1 min-h-[400px]">
+        <div className="w-full max-w-5xl relative min-h-[400px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -89,12 +89,22 @@ const HowItHelps = () => {
               transition={{ duration: 0.5 }}
               className="absolute inset-0 flex items-center justify-center p-4"
             >
+               {/* Desktop Image */}
                <Image
                   src={TABS[activeTab].image}
                   alt={TABS[activeTab].label}
                   width={1000}
                   height={500}
-                  className="w-full h-full object-contain"
+                  className="hidden md:block w-full h-full object-contain"
+                  priority
+               />
+               {/* Mobile Image */}
+               <Image
+                  src={TABS[activeTab].image.replace('.svg', '-mobile.svg')}
+                  alt={TABS[activeTab].label}
+                  width={600}
+                  height={800}
+                  className="block md:hidden w-full h-full object-contain"
                   priority
                />
             </motion.div>
