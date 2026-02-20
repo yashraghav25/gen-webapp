@@ -729,8 +729,6 @@ syn_df = post.inverse_transform_modified_data(syn_numeric_df)
 
 ### Differential Privacy
 
-### Differential Privacy
-
 Apply differential privacy to **RAW** data before processing (Input Perturbation).
 
 **Why raw data?** Applying noise after one-hot encoding destroys the structural integrity of the features (e.g., turning 0/1 into 0.05/0.95), which confuses downstream models.
