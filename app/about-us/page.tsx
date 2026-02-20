@@ -341,6 +341,61 @@ const AboutPage = () => {
         </div>
       </section> */}
 
+      {/* PRESS RELEASE SECTION */}
+      <section className="py-20 px-4 md:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mb-12"
+          >
+            <span className="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-2 block">Press</span>
+            <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight mb-4">
+              Press Release
+            </h2>
+            {/* <p className="text-lg text-neutral-500 max-w-2xl">
+              Genuity in the news — industry recognition and coverage of our synthetic data platform.
+            </p> */}
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="w-full rounded-3xl overflow-hidden border border-neutral-200 shadow-lg hover:shadow-xl transition-shadow duration-300"
+          >
+            <Image
+              src="/press-release.jpeg"
+              alt="Genuity Press Release"
+              width={1200}
+              height={675}
+              className="w-full h-auto object-cover"
+              priority={false}
+            />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="mt-8 flex justify-center md:justify-center"
+          >
+            <Link href="https://www.iitg.ac.in/iitg_press_details?p=205/iit-guwahati-startup-engages-2-000-students-across-23-iits-at-inter-iit-tech-meet" target="_blank" rel="noopener noreferrer">
+              <button className="px-8 py-3 bg-blue-600 text-white font-medium rounded-full hover:bg-blue-700 transition-colors hover:cursor-pointer flex items-center gap-2">
+                View More
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                </svg>
+              </button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       <Footer />
     </main>
   );
