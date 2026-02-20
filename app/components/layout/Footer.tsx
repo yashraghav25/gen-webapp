@@ -32,7 +32,7 @@ const Footer = () => {
               </div>
               
               <p className="text-neutral-500 text-sm">
-                © 2025 genuity, Inc.
+                Genuity IO Pvt. Ltd, 2025
               </p>
 
               <div className="flex items-center gap-4">
