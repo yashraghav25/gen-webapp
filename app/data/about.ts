@@ -16,7 +16,7 @@ export const ABOUT_DATA = {
   hero: {
     heading: "We’re Building the Data Layer for AI.",
     subheading: "Genuity is a privacy-native data infrastructure company helping teams turn raw, sensitive, and fragmented data into production-ready datasets — in minutes.",
-    supportingParagraph: "AI doesn’t fail because models are weak. AI fails because data is inaccessible, unusable, and blocked by compliance. We exist to solve that.",
+    supportingParagraph: "",
     missionStatement: "At Genuity, we make data AI-ready through autonomous data intelligence, synthetic dataset generation, and secure privacy-first pipelines — so enterprises can move from pilot to production without waiting months for approvals.",
     cta: {
       primary: "Explore Vulpix",
@@ -26,7 +26,6 @@ export const ABOUT_DATA = {
   mission: {
     title: "Our Mission",
     body: [
-      "We believe the future of human-computer interaction lies in intelligent interfaces that adapt in real time — understanding context, intent, and the needs of modern organizations.",
       "Our mission is to empower teams to build AI products faster by removing the biggest blocker: data readiness.",
       "Genuity enables organizations to unlock AI workflows with a privacy-native synthetic layer, transforming rigid, compliance-heavy pipelines into dynamic systems that generate clean, safe, and usable datasets on demand."
     ],
@@ -72,7 +71,7 @@ export const ABOUT_DATA = {
     tagline: "From Prompt → Production-Ready Data in Minutes",
     description: [
       "Vulpix is Genuity’s core platform for generating and transforming datasets using autonomous data intelligence.",
-      "It allows teams to clean, validate, structure, and simulate datasets at scale — enabling AI-ready workflows without risking sensitive information."
+      "It allows teams to clean, validate, structure, and simulate datasets at scale enabling AI-ready workflows without risking sensitive information."
     ]
   },
   features: [
@@ -112,7 +111,7 @@ export const ABOUT_DATA = {
       { value: "< 0.02", label: "Statistical drift (KS / JS Divergence)" },
       { value: "0%", label: "Row duplication errors" }
     ],
-    supporting: "Built with rigorous privacy auditing, reconstruction-risk measurement, and statistical benchmarking."
+    supporting: ""
   },
   help: {
     heading: "What We Enable",

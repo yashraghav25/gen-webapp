@@ -10,15 +10,10 @@ import Image from 'next/image';
 const AboutPage = () => {
   const { 
     hero, 
-    mission, 
-    problem, 
-    whyNow, 
+    mission,  
     product, 
-    features, 
     metrics, 
     help, 
-    partners, 
-    values 
   } = ABOUT_DATA;
 
   // Animation variants
@@ -117,7 +112,7 @@ const AboutPage = () => {
       </section>
 
       {/* THE PROBLEM SECTION */}
-      <section className="py-20 px-4 md:px-8 bg-neutral-50">
+      {/* <section className="py-20 px-4 md:px-8 bg-neutral-50">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-3xl mb-16">
             <motion.h2 
@@ -163,10 +158,10 @@ const AboutPage = () => {
             {problem.quote}
           </motion.blockquote>
         </div>
-      </section>
+      </section> */}
 
       {/* WHY NOW SECTION */}
-      <section className="py-20 px-4 md:px-8">
+      {/* <section className="py-20 px-4 md:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <motion.h2 
              initial={{ opacity: 0 }} 
@@ -190,7 +185,7 @@ const AboutPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* PRODUCT INTRO SECTION */}
       <section className="py-20 px-4 md:px-8 bg-blue-50/50 border-y border-blue-100/50">
@@ -227,7 +222,7 @@ const AboutPage = () => {
       </section>
 
       {/* VULPIX FEATURES SECTION */}
-      <section className="py-20 px-4 md:px-8">
+      {/* <section className="py-20 px-4 md:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
           {features.map((feature, index) => (
             <motion.div 
@@ -252,7 +247,7 @@ const AboutPage = () => {
             </motion.div>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* METRICS SECTION */}
       <section className="py-20 px-4 md:px-8 bg-black text-white">
@@ -305,12 +300,12 @@ const AboutPage = () => {
       </section>
 
       {/* PARTNERS SECTION */}
-      <section className="py-20 px-4 md:px-8">
+      {/* <section className="py-20 px-4 md:px-8">
         <div className="max-w-6xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-6">{partners.heading}</h2>
           <p className="text-lg text-neutral-600 mb-4 max-w-2xl mx-auto">{partners.description}</p>
           <p className="text-sm text-blue-600 font-medium mb-12 bg-blue-50 inline-block px-4 py-1 rounded-full">{partners.oneLiner}</p>
-          
+           */}
           {/* <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-70 grayscale">
             {partners.logos.map((logo, index) => (
               <span key={index} className="text-2xl font-bold text-neutral-400 hover:text-neutral-600 transition-colors cursor-default">
@@ -318,11 +313,11 @@ const AboutPage = () => {
               </span>
             ))}
           </div> */}
-        </div>
-      </section>
+        {/* </div>
+      </section> */}
 
       {/* VALUES SECTION */}
-      <section className="py-20 px-4 md:px-8 bg-neutral-900 text-white">
+      {/* <section className="py-20 px-4 md:px-8 bg-neutral-900 text-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold mb-16 text-center">{values.heading}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -344,7 +339,7 @@ const AboutPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <Footer />
     </main>

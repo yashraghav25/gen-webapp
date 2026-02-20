@@ -113,7 +113,7 @@ export default function ContactUsPage() {
             <h1 className="text-4xl font-semibold text-neutral-900 font-syne">
                 Start your journey
             </h1>
-            <p className="mt-2 text-lg font-manrope text-neutral-500">No credit card needed</p>
+            {/* <p className="mt-2 text-lg font-manrope text-neutral-500">No credit card needed</p> */}
             </div>
 
             {/* Form */}
@@ -224,7 +224,7 @@ export default function ContactUsPage() {
                     </>
                 ) : (
                     <>
-                    Apply for License key
+                    Schedule a Call
                     <ArrowRight size={18} />
                     </>
                 )}
