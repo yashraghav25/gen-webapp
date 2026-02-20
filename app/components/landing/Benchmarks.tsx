@@ -37,7 +37,7 @@ const Benchmarks = () => {
           </div>
 
           <h2 className="text-4xl md:text-6xl font-bold text-neutral-900 tracking-tight">
-            How Genuity Works
+            Industry Benchmarks 
           </h2>
         </motion.div>
 
