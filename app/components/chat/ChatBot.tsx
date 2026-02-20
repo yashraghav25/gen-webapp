@@ -263,9 +263,9 @@ export default function ChatBot() {
                       {/* Welcome card */}
                       <div className="rounded-2xl bg-gradient-to-br from-gray-50 to-white border border-gray-100 p-5">
                         <div className="flex items-center gap-2 mb-2">
-                          <Sparkles className="h-4 w-4 text-blue-500" />
+                          {/* <Sparkles className="h-4 w-4 text-blue-500" /> */}
                           <p className="text-sm font-semibold text-gray-900">
-                            Hi there! 👋
+                            Hi there! 
                           </p>
                         </div>
                         <p className="text-[13px] text-gray-600 leading-relaxed">
@@ -442,9 +442,9 @@ export default function ChatBot() {
                     <ArrowUp className="h-4 w-4" />
                   </button>
                 </form>
-                <p className="mt-2 text-center text-[10px] text-gray-300">
-                  Powered by Genuity AI
-                </p>
+                {/* <p className="mt-2 text-center text-[10px] text-gray-300">
+                  Powered by Genuity IO
+                </p> */}
               </div>
             </motion.div>
           </>
