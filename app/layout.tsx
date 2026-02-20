@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Syne, Manrope } from "next/font/google";
 import "./globals.css";
+import ChatBot from "./components/chat/ChatBot";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,6 +40,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${syne.variable} ${manrope.variable}`}>
       <body className="antialiased font-sans">
         {children}
+        <ChatBot />
       </body>
     </html>
   );

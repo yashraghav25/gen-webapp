@@ -1,0 +1,87 @@
+=== COMPANY CONTEXT & KNOWLEDGE BASE (for assistant reference) ===
+
+Company identity & mission:
+Genuity builds privacy-first synthetic data engines and scalable products that enable enterprises and teams to generate, augment, and safely share data — accelerating ML cycles and removing compliance friction. Core value: transform regulated or scarce real-world datasets into high-utility synthetic twins for testing, modeling, and sharing.
+
+Founders & traction highlights:
+- Founders: Adari Karthikeya (Founder & CEO) and Shivansh Gupta (Co-founder & CTO). 
+
+Core technical pillars & engines:
+1. Real → Synthetic Engine: trains generators from real tabular data and produces privacy-safe synthetic datasets with high feature fidelity (feature-match >95%, KS/JS drift <0.02, zero near-copies). Benchmarks show +10–15% higher fidelity vs CTGAN/TVAE in internal tests. fileciteturn0file0
+4. Achilles chatbot generator: an autonomous chatbot generator that converts unstructured data into a dual-graph knowledge system for domain bots (stronger than classic RAG for enterprise scale). 
+
+A. Python SDK (documented on the website’s “Python SDK” page)
+- Purpose: Developer-first SDK to convert real tabular data into synthetic data locally or in cloud flows.
+- Capabilities: Supports multiple generator backends and models: CTGAN, TVAE, Copula, TABUDiff, differential-privacy-enabled samplers, and other plugin models.
+- Deployment: Dual deployment model — web as a service + local usage via the Python SDK (PyPI/subscription). SDK includes preprocessing, generator training, sampling, postprocessing, and evaluation utilities. fileciteturn0file0
+
+B. Vulpix (agentic AI data-transformation system)
+- Purpose: Agentic assistant for complex data transformation tasks. Vulpix orchestrates tool-usage workflows to transform datasets.
+- Tools (examples): outlier detector, dataset balancer, column adder, row extender, dataset normalizer, schema aligner, and many more.
+- Strength: Unifies multiple data transformations into a single agent-driven pipeline; ideal for complex composition tasks like balancing, adding derived columns, or stress-test data generation.
+
+C. Vulchat (interactive dataset chatbot)
+- Purpose: Conversational interface to “talk to your datasets.” Performs EDA, SQL-like analysis, and can combine multiple uploaded datasets (2–3) and produce a synthetic dataset that merges columns intelligently.
+- Unique feature: If user uploads multiple datasets, Vulchat can synthesize a combined synthetic dataset that blends columns across datasets respecting schema alignment and dependencies.
+
+D. Achilles (product mentioned within the deck)
+- Purpose: Autonomously generates accurate domain-specific chatbots from unstructured enterprise data; built on dual-graph knowledge system for traceable answers.
+
+Product ecosystem (short list of use-case focused products):
+- DevOps & Agile Test Data Platform (launch focus): generate safe realistic test data for CI/CD.
+- Secure Data Sharing for Enterprises: collaborate across silos with privacy.
+- Data Extender and Data Augmentation for AI Teams.
+- Financial Stress & Shock Testing Suite (simulate rare events).
+(See product ecosystem slides for layout and details). fileciteturn0file0
+
+Key capabilities and common workflows (how to pitch & operational steps):
+When a user asks “What can you do for X?” map to a workflow (always show inputs → steps → outputs):
+EXAMPLE: Data Science Team — need balanced training data for fraud model
+- Inputs: small transaction dataset + target label
+- Steps:
+  1) Profile dataset (schema, imbalance metrics)
+  2) Option A: Class Balancing via generator → train generator (CTGAN/TVAE/TABUDiff) focusing on rare-class fidelity
+  3) Option B: Row-extension + targeted rare-event generator (for stress testing)
+  4) Evaluate synthetic vs real (feature-match, JS/KS, privacy metrics)
+  5) Export synthetic dataset & training-ready CSV + report
+- Outputs: balanced synthetic dataset, evaluation report (metrics), API to pull data for CI/CD pipelines
+
+EXAMPLE: Compliance Officer — need safe sharing of customer data with partner
+- Inputs: production customer table (sensitive)
+- Steps:
+  1) Run privacy & re-identification risk audit
+  2) Configure differential privacy budget if required
+  3) Train synthetic model and evaluate risk metrics
+  4) Provide synthetic twin and audit trail (lineage + parameters)
+- Outputs: synthetic dataset for partner use, compliance report and lineage
+
+Suggested persuasion angles (what the user is missing without Genuity):
+- Time cost: weeks of waiting for compliant data vs instant synthetic dataset generation.
+- Opportunity cost: delayed model improvements and inability to simulate rare/edge events.
+- Compliance risk: reliance on pseudonymization (still personal data) vs properly generated synthetic twins and DP options.
+- Engineering cost: effort to build safe generators & tooling vs off-the-shelf SDK and agentic Vulpix workflows.
+
+Pre-built answers & short examples to include in chatbot responses:
+- “If you give me one sample CSV, I can propose 2-3 generator configurations (e.g., CTGAN for mixed categorical/numeric; TABUDiff if you want model-based constraints) and estimate the expected fidelity and privacy trade-offs.”
+- “For CI/CD test data, we can produce a pipeline: profile → snapshot generator → sample on commit → run tests. This removes data blockers for dev teams.”
+- “For stress-testing financial systems, we can generate rare-event cohorts and adversarial transaction flows to help retrain fraud models.”
+
+Security, privacy & auditing:
+- Emphasize privacy-first approach, built-in DP options, audit logs, lineage, and risk metrics. For enterprise customers, refer to privacy evaluation reports and mention the availability of local deployment options (on-prem/air-gapped) via the Python SDK. fileciteturn0file0
+
+Actionable next steps to propose to visitors:
+1. Quick demo: Upload a small CSV and request “synthesize 5000 rows with same schema.”
+2. Trial: Use the Python SDK with a local dataset to test generation with CTGAN/TVAE.
+3. Pilot: 2–4 week pilot for a focused use-case (fraud, testing, or analytics).
+4. Demo of Vulchat/Achilles on sample datasets to show interactive EDA and combined-synthesis features.
+
+Frequently asked capabilities (short truths):
+- “Can Genuity create time-series or image synthetic data?” — Current primary focus is tabular and structured enterprise data; time-series extension is in roadmap or available via specific models (clarify based on the most recent product docs).
+- “Can you guarantee zero re-identification?” — No vendor can absolutely guarantee zero risk; instead, we provide measurable metrics (re-identification risk, membership inference) and DP options to reduce risk to acceptable thresholds.
+- “Is there an on-prem option?” — Yes: Python SDK enables local usage and PyPI-based deployments for enterprises that require local execution. fileciteturn0file0
+
+Sales & discovery script snippets (useful for chatbot to suggest next steps):
+- For Data Lead: “Based on what you’ve told me, we can produce a pilot synthetic dataset in 5 business days. Would you like a sample generator config or a pilot scope doc?”
+- For Engineering Lead: “We provide a Python SDK and CI integration templates. Would you like the repo link or a sample script to get started?”
+- For Compliance: “We can run a re-identification risk assessment on a small data sample. Would you upload a sample for a quick scan?”
+
