@@ -15,9 +15,9 @@ import {
 export const ABOUT_DATA = {
   hero: {
     heading: "We’re Building the Data Layer for AI.",
-    subheading: "Genuity is a privacy-native data infrastructure company helping teams turn raw, sensitive, and fragmented data into production-ready datasets — in minutes.",
+    subheading: "Genuity is a privacy-native data infrastructure company helping teams turn raw, sensitive, and fragmented data into production-ready datasets in minutes.",
     supportingParagraph: "",
-    missionStatement: "At Genuity, we make data AI-ready through autonomous data intelligence, synthetic dataset generation, and secure privacy-first pipelines — so enterprises can move from pilot to production without waiting months for approvals.",
+    missionStatement: "At Genuity, we make data AI-ready through autonomous data intelligence, synthetic dataset generation, and secure privacy-first pipelines so enterprises can move from pilot to production without waiting months for approvals.",
     cta: {
       primary: "Explore Vulpix",
       secondary: "Talk to Us"
@@ -33,7 +33,7 @@ export const ABOUT_DATA = {
   },
   problem: {
     heading: "AI Has Hit the Data Wall",
-    description: "Across industries, AI projects stall not because of model limitations — but because data cannot be safely used.",
+    description: "Across industries, AI projects stall not because of model limitations but because data cannot be safely used.",
     cards: [
       {
         title: "Data Can’t Be Used",

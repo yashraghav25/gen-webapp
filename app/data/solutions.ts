@@ -14,7 +14,7 @@ export const SOLUTIONS_DATA = {
   hero: {
     badge: "Solutions",
     title: "Turn Restricted Data into AI-Ready Intelligence",
-    subtitle: "Design, deploy, and scale AI systems using compliant, high-fidelity data—without slowing innovation."
+    subtitle: "Design, deploy, and scale AI systems using compliant, high-fidelity data without slowing innovation."
   },
   enterprises: {
     title: "Genuity for Enterprises",
