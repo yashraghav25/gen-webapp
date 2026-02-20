@@ -12,7 +12,7 @@ const Header = () => {
       <div className="flex items-center gap-2">
         {/* Logo Placeholder - replaced with actual logo when available */}
         <div className="flex items-center gap-2 font-bold text-xl tracking-tight text-gray-900 hover:cursor-pointer">
-          <Image src="/genuity-logo.png" alt="Logo" width={120} height={40} onClick={() => router.push('/')} />
+          <Image src="/genuity-logo.svg" alt="Logo" width={120} height={40} onClick={() => router.push('/')} />
         </div>
       </div>
 

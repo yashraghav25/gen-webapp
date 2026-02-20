@@ -99,7 +99,7 @@ export default function ContactUsPage() {
             {/* Logo */}
             <div className="mb-8 flex justify-center">
             <Image
-                src="/genuity-logo.png"
+                src="/genuity-logo.svg"
                 alt="Genuity"
                 width={150}
                 height={150}
